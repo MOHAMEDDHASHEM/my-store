@@ -1,11 +1,19 @@
 import { Cairo } from "next/font/google";
 import Showroom from "./Showroom";
 import Link from "next/link";
-import { BRAND, categories } from "./data";
+import { BRAND } from "./data"; // شيلنا categories من هنا
 
 const cairo = Cairo({ subsets: ["arabic", "latin"] });
 
 export default function Home() {
+  // عرفنا الأقسام هنا عشان الصفحة الرئيسية متبقاش معتمدة على data.ts
+  const staticCategories = [
+    { slug: "hoodies", title: "hoodies", color: "from-orange-600 to-red-950", image: "/categories/hoodie.jpg" },
+    { slug: "pants", title: "pants", color: "from-emerald-700 to-emerald-950", image: "/categories/pants.jpg" },
+    { slug: "jackets", title: "jackets", color: "from-indigo-700 to-slate-950", image: "/categories/jacket.jpg" },
+    { slug: "tshirts", title: "tshirts", color: "from-zinc-600 to-zinc-950", image: "/categories/tshirt.jpg" },
+  ];
+
   return (
     <div dir="rtl" className={`${cairo.className} min-h-screen bg-black text-white`}>
       {/* الشريط المتحرك */}
@@ -53,7 +61,7 @@ export default function Home() {
       <section id="products" className="mx-auto max-w-6xl px-6 py-20">
         <h2 className="mb-10 text-4xl font-black">الأقسام</h2>
         <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
-          {categories.map((category) => (
+          {staticCategories.map((category) => (
             <Link
               key={category.slug}
               href={`/category/${category.slug}`}
@@ -69,7 +77,6 @@ export default function Home() {
           ))}
         </div>
       </section>
-
 
       {/* التواصل */}
       <footer id="contact" className="border-t border-white/10 px-6 py-12 text-center">

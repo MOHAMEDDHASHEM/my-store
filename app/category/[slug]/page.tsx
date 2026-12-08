@@ -2,13 +2,16 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Cairo } from "next/font/google";
-import { BRAND, categories } from "../../data";
+import { BRAND } from "../../data";
 import ProductCard from "../../ProductCard";
+import { getProductsByCategory } from "../../lib/getData";
 
 const cairo = Cairo({ subsets: ["arabic", "latin"] });
 
+// ثابتين أسماء الأقسام عشان Next.js يعرف يعمل صفحات مسبقاً
 export function generateStaticParams() {
-  return categories.map((category) => ({ slug: category.slug }));
+  const categoriesSlugs = ["hoodies", "pants", "jackets", "tshirts"];
+  return categoriesSlugs.map((slug) => ({ slug }));
 }
 
 type Props = { params: Promise<{ slug: string }> };
@@ -23,8 +26,30 @@ export default function CategoryPage({ params }: Props) {
 
 async function CategoryContent({ params }: Props) {
   const { slug } = await params;
-  const category = categories.find((c) => c.slug === slug);
-  if (!category) notFound();
+  
+  // جلب المنتجات من الداتابيز بناءً على الـ slug
+  const products = await getProductsByCategory(slug);
+
+  // لو مفيش منتجات في القسم ده (أو القسم مش موجود)
+  if (!products.length) {
+    return (
+      <div dir="rtl" className={`${cairo.className} min-h-screen bg-black text-white flex flex-col items-center justify-center`}>
+        <h1 className="text-4xl font-black mb-4">لا توجد منتجات</h1>
+        <p className="text-zinc-400 mb-8">لم نجد أي منتجات في هذا القسم حالياً.</p>
+        <Link href="/" className="bg-orange-500 text-black px-6 py-2 rounded-full font-bold">العودة للرئيسية</Link>
+      </div>
+    );
+  }
+
+  // عناوين الأقسام
+  const categoryTitles: Record<string, string> = {
+    hoodies: "hoodies",
+    pants: "pants",
+    jackets: "jackets",
+    tshirts: "tshirts",
+  };
+
+  const title = categoryTitles[slug] || slug;
 
   return (
     <div dir="rtl" className={`${cairo.className} min-h-screen bg-black text-white`}>
@@ -36,10 +61,10 @@ async function CategoryContent({ params }: Props) {
       </header>
 
       <main className="mx-auto max-w-6xl px-6 py-12">
-        <h1 className="rise mb-10 text-5xl font-black">{category.title}</h1>
+        <h1 className="rise mb-10 text-5xl font-black">{title}</h1>
         <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
-          {category.products.map((product) => (
-            <ProductCard key={product.name} {...product} color={category.color} />
+          {products.map((product) => (
+            <ProductCard key={product.id} {...product} color="from-zinc-800 to-zinc-900" />
           ))}
         </div>
       </main>
