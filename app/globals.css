@@ -1,0 +1,38 @@
+@import "tailwindcss";
+/* بيخلي Tailwind يقرا كل الملفات اللي في فولدر app */
+@source "./";
+
+html { scroll-behavior: smooth; }
+body { background: #050505; color: #fff; }
+
+/* كور النور المتحركة في الخلفية */
+.blob { position: absolute; border-radius: 9999px; filter: blur(90px); opacity: .55; animation: float 9s ease-in-out infinite alternate; }
+@keyframes float {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(120px, 70px) scale(1.35); }
+}
+
+/* شبكة خطوط بتتحرك */
+.grid-bg {
+  background-image: linear-gradient(#ffffff12 1px, transparent 1px), linear-gradient(90deg, #ffffff12 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: grid 4s linear infinite;
+}
+@keyframes grid { to { background-position: 0 60px, 60px 0; } }
+
+/* الشريط المتحرك */
+.marquee { display: flex; width: max-content; animation: marquee 20s linear infinite; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* اسم البراند بلون متحرك */
+.shine {
+  background: linear-gradient(90deg, #fff, #fb923c, #f43f5e, #fff);
+  background-size: 300% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shine 5s linear infinite;
+}
+@keyframes shine { to { background-position: -300% 0; } }
+
+/* الكلام بيطلع من تحت */
+.rise { animation: rise 1s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(40px); } }
