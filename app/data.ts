@@ -5,11 +5,13 @@ export const BRAND = "KASSPAR";
 export type Product = {
   id: number;
   name: string;
+  name_en?: string;
   price: number;
   category: string;
   image?: string;
   images?: string[];
   details?: string;
+  details_en?: string;
 };
 
 // تعريف شكل القسم
